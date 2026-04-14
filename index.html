@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coeficiente de Correlación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>⟨ Coeficiente de Correlación ⟩</h1>
+    <p class="subtitle">Ingresa los pares (X, Y) y calcula r automáticamente</p>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN: ENTRADA DE DATOS -->
+    <section class="card" id="input-section">
+      <h2>① Datos de entrada</h2>
+
+      <div id="rows-container">
+        <!-- Las filas X,Y se generan desde JS -->
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="addRow()">＋ Agregar fila</button>
+        <button class="btn-ghost danger" onclick="removeRow()">－ Eliminar última</button>
+        <button class="btn-main" onclick="calcular()">Calcular ▶</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: TABLA COMPLETA -->
+    <section class="card hidden" id="table-section">
+      <h2>② Tabla de operaciones</h2>
+      <div class="table-wrapper">
+        <table id="result-table">
+          <thead>
+            <tr>
+              <th>X</th><th>Y</th><th>X·Y</th><th>X²</th><th>Y²</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+          <tfoot id="table-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: RESULTADOS -->
+    <section class="card hidden" id="results-section">
+      <h2>③ Resultados</h2>
+
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <!-- Botón para mostrar/ocultar procedimiento -->
+      <button class="btn-toggle" id="toggle-btn" onclick="toggleProcedimiento()">
+        📋 Ver procedimiento paso a paso
+      </button>
+
+      <!-- PROCEDIMIENTO DETALLADO (oculto por defecto) -->
+      <div class="procedimiento hidden" id="procedimiento"></div>
+
+      <!-- RESULTADO FINAL -->
+      <div class="result-final" id="result-final"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Probabilidad &amp; Estadística </p>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="ui.js"></script>
+
+</body>
+</html>
